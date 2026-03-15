@@ -1,0 +1,32 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT host_name, port, is_healthy FROM backend_servers",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "host_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 1,
+        "name": "port",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_healthy",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "40f93402134b45d4976a355fbc21e6eb240d5ff10461b929922cfaf724d0bfc3"
+}

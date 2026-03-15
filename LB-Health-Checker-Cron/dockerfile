@@ -1,0 +1,16 @@
+# build stage
+FROM rust:trixie as builder
+
+WORKDIR /app
+COPY . .
+
+RUN cargo build --release
+
+# runtime stage
+FROM debian:bookworm-slim
+
+RUN apt-get update && apt-get install -y keepalived iproute2 curl
+
+COPY --from=builder /app/target/release/lb-health-checker-cron /usr/local/bin/lb-health-checker-cron
+
+CMD ["/usr/local/bin/lb-health-checker-cron"]

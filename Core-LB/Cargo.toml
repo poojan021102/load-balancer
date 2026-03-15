@@ -1,0 +1,30 @@
+[package]
+name = "load-balancer"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = [".", "db", "entity", "hash-lib", "lb-core", "migration"]
+
+[workspace.dependencies]
+sea-orm = {version = "1.1.19", features = ["sqlx-postgres", "runtime-tokio-native-tls"]}
+tokio = {version = "1.50.0", features = ["net", "time"]}
+dotenv = "0.15.0"
+db = {path = "db"}
+entity = {path = "entity"}
+hash-lib = {path = "hash-lib"}
+migration = {path = "migration"}
+tracing-subscriber = { version = "0.3.22", features = ["fmt", "env-filter"] }
+tracing = "0.1.44"
+sha2 = "0.10.9"
+
+[dependencies]
+sea-orm = { workspace = true }
+entity = { workspace = true }
+migration = { workspace = true }
+db = { workspace = true }
+lb-core = {path = "lb-core"}
+tokio = { workspace = true }
+dotenv = { workspace = true }
+tracing-subscriber = {workspace = true}
+tracing = {workspace = true}

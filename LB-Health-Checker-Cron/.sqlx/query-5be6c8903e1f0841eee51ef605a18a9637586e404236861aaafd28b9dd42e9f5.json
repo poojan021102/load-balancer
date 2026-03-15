@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE backend_servers SET is_healthy = $1 WHERE host_name = $2 AND port = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5be6c8903e1f0841eee51ef605a18a9637586e404236861aaafd28b9dd42e9f5"
+}

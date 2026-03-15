@@ -1,0 +1,10 @@
+[package]
+name = "hash-lib"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+sha2 = {workspace = true}
+tokio = { version = "1", features = ["rt", "sync", "macros"] }
+
+[lib]

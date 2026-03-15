@@ -1,0 +1,22 @@
+# build stage
+FROM rust:trixie as builder
+
+WORKDIR /app
+COPY . .
+
+RUN cargo build --release
+
+# runtime stage
+FROM debian:trixie-slim
+
+RUN apt-get update && apt-get install -y keepalived iproute2 curl bash
+
+COPY --from=builder /app/target/release/load-balancer /usr/local/bin/load-balancer
+COPY configure-keepalived.sh /usr/local/bin/configure-keepalived.sh
+COPY keepalived.conf /etc/keepalived/keepalived.conf.template
+
+RUN chmod +x /usr/local/bin/configure-keepalived.sh
+
+EXPOSE 8080
+
+CMD ["/usr/local/bin/load-balancer"]
